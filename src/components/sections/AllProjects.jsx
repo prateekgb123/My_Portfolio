@@ -25,7 +25,7 @@ const AllProjects = () => {
             running right now. Click any project to open it.
           </p>
 
-          <div className="mt-10 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
+          <div className="mt-10 flex flex-wrap gap-2 pb-2">
             {filters.map((f) => (
               <button
                 key={f}

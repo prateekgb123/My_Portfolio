@@ -150,7 +150,7 @@ const PersonalCard = ({ p, wide }) => (
 
 const FeaturedWork = () => (
   <section id="projects" className="relative border-t border-fg/[0.06] pt-24 md:pt-32">
-    <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-sky-200/50 blur-[120px]" />
+    <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-sky-200/50 blur-[120px]" />
     <div className="container-x relative">
       <Reveal className="mx-auto max-w-3xl text-center">
         <span className="eyebrow">Projects</span>

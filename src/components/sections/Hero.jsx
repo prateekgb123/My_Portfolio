@@ -23,13 +23,14 @@ const Hero = () => (
     {/* sky backdrop, extends up behind the floating header */}
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-110px)] bg-sky" />
     <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-white/20 blur-[120px]" />
-    <Cloud className="left-[-4%] top-[18%] scale-110 animate-drift opacity-90" />
+    {/* the clouds that would sit behind the text are desktop-only, so the copy stays readable on phones */}
+    <Cloud className="hidden left-[-4%] top-[18%] scale-110 animate-drift opacity-90 lg:block" />
     <Cloud className="right-[2%] top-[6%] scale-75 animate-drift-slow opacity-80" />
-    <Cloud className="left-[30%] top-[58%] scale-150 animate-drift-slow opacity-70" />
+    <Cloud className="hidden left-[30%] top-[58%] scale-150 animate-drift-slow opacity-70 lg:block" />
     <Cloud className="right-[-6%] top-[52%] scale-125 animate-drift opacity-80" />
 
-    <div className="on-sky container-x relative grid items-center gap-12 py-12 md:py-16 lg:min-h-[calc(100svh-76px)] lg:grid-cols-[1.1fr_0.9fr] lg:py-10">
-      <div>
+    <div className="on-sky container-x relative grid items-center gap-10 py-10 md:gap-12 md:py-16 lg:min-h-[calc(100svh-76px)] lg:grid-cols-[1.1fr_0.9fr] lg:py-10">
+      <div className="text-center lg:text-left">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -70,9 +71,9 @@ const Hero = () => (
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease }}
-          className="mt-6 max-w-xl text-lg leading-relaxed text-muted-400"
+          className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-400 sm:text-lg lg:mx-0"
         >
-          Junior AI Developer at <span className="text-fg">Octopus Estates</span> and Information Science graduate from CMR
+          Full Stack Web Development Intern at <span className="text-fg">Octopus Estates</span> and Information Science graduate from CMR
           Institute of Technology, {contact.location.split(",")[0]}. I build responsive web apps, backend services and
           AI-powered products — and I take on freelance website projects too.
         </motion.p>
@@ -81,16 +82,18 @@ const Hero = () => (
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease }}
-          className="mt-8 flex flex-wrap items-center gap-3"
+          className="mt-8 flex flex-col items-center gap-5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3 lg:justify-start"
         >
-          <a href="#projects" className="btn-primary group">
-            View my projects
-            <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-          </a>
-          <a href={contact.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            <FiDownload /> Download CV
-          </a>
-          <div className="ml-1 flex gap-2">
+          <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto">
+            <a href="#projects" className="btn-primary group px-4 sm:px-6">
+              View projects
+              <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href={contact.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 sm:px-6">
+              <FiDownload /> Download CV
+            </a>
+          </div>
+          <div className="flex gap-2 sm:ml-1">
             {[
               { href: contact.github, icon: <FaGithub />, label: "GitHub" },
               { href: contact.linkedin, icon: <FaLinkedin />, label: "LinkedIn" },

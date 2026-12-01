@@ -15,6 +15,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
   }
+  /* never let a decorative glow widen the page on phones */
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply text-muted-300 font-sans antialiased;
     background: linear-gradient(180deg, #e8f2ff 0%, #f4f9ff 30%, #eef5ff 65%, #e6f0fd 100%) fixed;

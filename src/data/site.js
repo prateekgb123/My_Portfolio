@@ -11,7 +11,7 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/prateek-g-ballari-90436330b/",
   github: "https://github.com/prateekgb123",
   leetcode: "https://leetcode.com/u/prateekgb123/",
-  cv: "https://drive.google.com/file/d/1iE170x8Rh0OHQaNqccK557q2dae4DNsI/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1eo48DST0q9aXEli_6SkUZB9T29NtkzEE/view?usp=sharing",
 };
 
 export const whatsappLink = (text = "Hi Prateek, I'd like to discuss a website project.") =>
@@ -198,12 +198,12 @@ export const projects = [
 
 export const experience = [
   {
-    title: "Junior AI Developer",
-    company: "Octopus Estates",
+    title: "Full Stack Web Development Intern",
+    company: "Octopus Estates, Bengaluru",
     duration: "Nov 2026 – Present",
     current: true,
-    desc: "Building AI-powered features and full-stack web applications for a real-estate business — from LLM integrations to the websites and tools the team uses every day.",
-    tech: ["AI / LLMs", "Python", "MERN Stack", "REST APIs"],
+    desc: "Developed and deployed 3+ fully responsive MERN web applications end to end. Integrated Zoho CRM APIs to fetch property listings dynamically and capture customer enquiries as CRM leads, building lead-generation workflows with centralized lead management.",
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Zoho CRM"],
   },
   {
     title: "Programmer Analyst Trainee",

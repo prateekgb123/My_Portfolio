@@ -6,7 +6,7 @@ import { Reveal } from "../ui";
 import { SimpleIconsLeetcode } from "../icons";
 
 const facts = [
-  { icon: FiBriefcase, label: "Currently", value: "Junior AI Developer, Octopus Estates" },
+  { icon: FiBriefcase, label: "Currently", value: "Full Stack Web Development Intern, Octopus Estates" },
   { icon: FiAward, label: "Education", value: "B.E. Information Science, CMRIT Bengaluru (2026)" },
   { icon: FiMapPin, label: "Location", value: `${contact.location} · Remote-friendly` },
 ];
@@ -36,7 +36,7 @@ const About = () => (
               payments, real-time apps and AI-powered platforms — and deployed them live.
             </p>
             <p>
-              My work as a Junior AI Developer at <span className="text-fg">Octopus Estates</span>, training at Cognizant and two web-development internships taught me
+              My work as a Full Stack Web Development Intern at <span className="text-fg">Octopus Estates</span>, training at Cognizant and two earlier web-development internships taught me
               how to build things properly: clean code, solid APIs, and interfaces people actually enjoy using. I also take on freelance projects,
               building websites and web apps for businesses.
             </p>

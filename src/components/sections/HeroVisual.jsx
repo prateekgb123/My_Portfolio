@@ -122,7 +122,7 @@ const ChatCard = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35 }}
-          className="flex h-[108px] flex-col gap-2 overflow-hidden pt-3"
+          className="flex h-[150px] flex-col gap-2 overflow-hidden pt-3 sm:h-[124px]"
         >
           <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-accent px-3 py-2 text-[13px] text-white">{q}</p>
           {phase === 1 && (
