@@ -1,7 +1,59 @@
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
-import { services, whatsappLink } from "../../data/site";
-import { Reveal, ServiceIcon } from "../ui";
+import { motion } from "framer-motion";
+import { projects, services, whatsappLink } from "../../data/site";
+import { ProjectLink, Reveal, ServiceIcon, SiteMock } from "../ui";
+
+const clientTitles = ["Royal Infra", "Wander Realtors", "VB Construction", "Unix Aquatech"];
+const clients = clientTitles.map((t) => projects.find((p) => p.title === t)).filter(Boolean);
+
+// Numbered showcase of work delivered to clients: Client 01, Client 02 …
+const ClientShowcase = () => (
+  <div className="mt-16">
+    <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span className="eyebrow">Delivered for clients</span>
+        <h3 className="mt-3 font-condensed text-5xl font-normal uppercase leading-none sm:text-6xl">
+          Client work <span className="text-accent">({String(clients.length).padStart(2, "0")})</span>
+        </h3>
+      </div>
+      <p className="max-w-sm text-sm text-muted-400">Live websites built end to end for real businesses.</p>
+    </Reveal>
+
+    <div className="grid gap-6 md:grid-cols-2">
+      {clients.map((p, i) => (
+        <Reveal key={p.title} delay={(i % 2) * 0.1}>
+          <motion.article
+            whileHover={{ y: -8 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="card group relative overflow-hidden p-4 sm:p-5"
+          >
+            <div
+              className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full opacity-25 blur-3xl transition-opacity duration-500 group-hover:opacity-50"
+              style={{ background: p.color }}
+            />
+            <div className="relative flex items-end justify-between gap-3">
+              <span className="font-condensed text-6xl uppercase leading-[0.85] text-fg transition-colors duration-300 group-hover:text-accent sm:text-7xl">
+                Client {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="mb-1 font-mono text-[11px] text-muted-500">{i + 1}/{clients.length}</span>
+            </div>
+            <div className="relative mt-4 overflow-hidden rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+              <SiteMock project={p} compact />
+            </div>
+            <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-display text-lg font-bold text-fg">{p.title}</p>
+                <p className="text-sm text-muted-400">{p.subtitle}</p>
+              </div>
+              <ProjectLink link={p.link} className="text-sm" />
+            </div>
+          </motion.article>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+);
 
 // Compact "I also build websites for clients" section.
 const Freelance = () => (
@@ -45,6 +97,8 @@ const Freelance = () => (
           </div>
         </div>
       </Reveal>
+
+      <ClientShowcase />
     </div>
   </section>
 );

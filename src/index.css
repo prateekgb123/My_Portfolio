@@ -131,3 +131,83 @@
   .orbit-spin { animation: none !important; }
   .animate-marquee, .animate-float, .animate-float-slow, .animate-wa-shake, .animate-wa-glow, .animate-drift, .animate-drift-slow { animation: none; }
 }
+
+/* ---------- intro loader (dark theme, outlined name that draws itself) ---------- */
+@keyframes strokeDraw {
+  from { stroke-dashoffset: 1600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes loaderFill {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; }
+}
+@keyframes loaderFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loaderGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.12); }
+}
+.loader-stroke {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  fill-opacity: 0;
+  animation: strokeDraw 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards, loaderFill 0.7s ease 2.05s forwards;
+}
+.loader-fade { opacity: 0; animation: loaderFade 0.8s ease forwards; }
+.loader-glow { animation: loaderGlow 3s ease-in-out infinite; }
+
+/* ---------- hero: 3D ring of project cards ---------- */
+@keyframes ringSpin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+.ring-spin {
+  transform-style: preserve-3d;
+  animation: ringSpin 38s linear infinite;
+}
+.ring-card { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-stroke { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+  .loader-fade, .loader-glow { animation: none; opacity: 1; transform: none; }
+  .ring-spin { animation: none; }
+}
+
+/* hero watermarks: big outlined type + a spinning text badge */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+}
+.hero-grad-text {
+  color: #fff;
+}
+@keyframes slowSpin { to { transform: rotate(360deg); } }
+@keyframes wmFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-16px) rotate(var(--r, 0deg)); }
+}
+.wm-float { animation: wmFloat 9s ease-in-out infinite; }
+.spin-slow { animation: slowSpin 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .wm-float, .spin-slow { animation: none; } }
+
+/* headline letters: gentle wave + flowing light gradient on the name */
+@keyframes letterBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.045em); }
+}
+@keyframes letterShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.letter-bob { animation: letterBob 3.4s ease-in-out infinite; }
+.letter-shimmer {
+  background: linear-gradient(100deg, #ffffff 0%, #bfe3ff 25%, #7dd3fc 45%, #ffffff 65%, #bfe3ff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: letterBob 3.4s ease-in-out infinite, letterShimmer 3.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .letter-bob, .letter-shimmer { animation: none; } }

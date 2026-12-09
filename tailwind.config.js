@@ -29,6 +29,8 @@ export default {
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', "Inter", "sans-serif"],
+        hero: ["Unbounded", "Bricolage Grotesque", "sans-serif"],
+        condensed: ["Anton", "Impact", "sans-serif"],
         sans: ["Inter", "system-ui", "sans-serif"],
       },
       keyframes: {
@@ -58,6 +60,10 @@ export default {
         drift: {
           "0%,100%": { transform: "translateX(0)" },
           "50%": { transform: "translateX(40px)" },
+        },
+        photoZoom: {
+          from: { transform: "scale(1)" },
+          to: { transform: "scale(1.18)" },
         },
         pulseDot: {
           "0%": { boxShadow: "0 0 0 0 rgba(47,111,237,0.6)" },
